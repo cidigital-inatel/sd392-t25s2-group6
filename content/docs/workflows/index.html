@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Fernando Lessa Magalhães">
+<meta name="dcterms.date" content="2026-12-03">
+
+<title>Workflow atlas – CI-DIGITAL Group 6</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3136beabf4658144bcff159443fc8fbc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.querySelector("#title-block-header .quarto-title");
+  if (!title || title.querySelector(".document-type-label") || document.querySelector(".research-home")) return;
+
+  const heading = title.querySelector("h1.title")?.textContent.trim() || "";
+  const path = decodeURIComponent(window.location.pathname);
+  let label = "Reference";
+  let color = "secondary";
+
+  const localType = document.querySelector('meta[name="ci-document-type"]')?.content;
+  if (localType) [label, color] = [localType, "dark"];
+  else if (heading === "CI-DIGITAL Group 6" || heading === "Engineering Workflows with Agentic Systems") [label, color] = ["Project", "primary"];
+  else if (path.endsWith("/content/group-6-work-plan.html")) [label, color] = ["Work Plan", "warning"];
+  else if (path.endsWith("/ONTOLOGY.html")) [label, color] = ["Common Ontology", "info"];
+  else if (path.endsWith("/content/docs/approach.html")) [label, color] = ["Technical Approach", "info"];
+  else if (path.endsWith("/worktree/papers/notes/MANIFEST.html")) [label, color] = ["Author's Manifest", "primary"];
+  else if (path.includes("/content/docs/cases/")) [label, color] = ["Case Study", "info"];
+  else if (path.includes("/content/docs/research/")) [label, color] = ["Research", "info"];
+  else if (path.endsWith("/content/docs/workflows/activity-record.html")) [label, color] = ["Engineering activity record", "primary"];
+  else if (path.includes("/content/docs/workflows/")) [label, color] = ["Workflow Study", "success"];
+  else if (path.includes("/worktree/hardware/UART/")) [label, color] = ["UART Engineering", "success"];
+  else if (path.includes("/worktree/software/")) [label, color] = ["Software Study", "success"];
+
+  const element = document.createElement("span");
+  element.className = `badge bg-${color} document-type-label`;
+  element.textContent = label;
+  title.prepend(element);
+});
+</script>
+
+
+<link rel="stylesheet" href="../../../quarto/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title"><span class="site-title-main">CI-DIGITAL</span><span class="site-title-subtitle">Group 6</span></span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../content/docs/workflows/activity-record.html"> 
+<span class="menu-text">Activity record</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-workflows" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Workflows</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-workflows">    
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/workflows/index.html">
+ <span class="dropdown-text">Workflow Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/workflows/transactions.html">
+ <span class="dropdown-text">Transactions and Coordination</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/workflows/concept-formation.html">
+ <span class="dropdown-text">Concept Formation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/workflows/representations.html">
+ <span class="dropdown-text">Representations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/workflows/evolution.html">
+ <span class="dropdown-text">Evolution of the Work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/workflows/vocabulary.html">
+ <span class="dropdown-text">Contextual Vocabulary</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../content/docs/cases/index.html"> 
+<span class="menu-text">Engineering Cases</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../../content/group-6-work-plan.html">
+ <span class="dropdown-text">Work Plan</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../content/docs/approach.html">
+ <span class="dropdown-text">Technical Approach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../worktree/papers/notes/MANIFEST.html">
+ <span class="dropdown-text">Author’s Manifest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/cidigital-inatel/sd392-t25s2-group6">
+ <span class="dropdown-text">Institutional repository</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#framing-a-question" id="toc-framing-a-question" class="nav-link active" data-scroll-target="#framing-a-question">Framing a question</a>
+  <ul class="collapse">
+  <li><a href="#tackling-the-space" id="toc-tackling-the-space" class="nav-link" data-scroll-target="#tackling-the-space">Tackling the Space</a></li>
+  <li><a href="#prototime" id="toc-prototime" class="nav-link" data-scroll-target="#prototime">Prototime</a></li>
+  <li><a href="#explanation-and-teaching-as-engineering-operations" id="toc-explanation-and-teaching-as-engineering-operations" class="nav-link" data-scroll-target="#explanation-and-teaching-as-engineering-operations">Explanation and teaching as engineering operations</a></li>
+  <li><a href="#analytical-premise-challenge-and-archive-review" id="toc-analytical-premise-challenge-and-archive-review" class="nav-link" data-scroll-target="#analytical-premise-challenge-and-archive-review">Analytical premise challenge and archive review</a></li>
+  </ul></li>
+  <li><a href="#from-coursework-to-verification-questions" id="toc-from-coursework-to-verification-questions" class="nav-link" data-scroll-target="#from-coursework-to-verification-questions">From coursework to verification questions</a>
+  <ul class="collapse">
+  <li><a href="#describe-a-circuit-and-its-reference-model" id="toc-describe-a-circuit-and-its-reference-model" class="nav-link" data-scroll-target="#describe-a-circuit-and-its-reference-model">Describe a circuit and its reference model</a></li>
+  <li><a href="#trace-instructions-across-processor-designs" id="toc-trace-instructions-across-processor-designs" class="nav-link" data-scroll-target="#trace-instructions-across-processor-designs">Trace instructions across processor designs</a></li>
+  <li><a href="#decide-what-a-testbench-must-see" id="toc-decide-what-a-testbench-must-see" class="nav-link" data-scroll-target="#decide-what-a-testbench-must-see">Decide what a testbench must see</a></li>
+  <li><a href="#check-what-crosses-an-interface" id="toc-check-what-crosses-an-interface" class="nav-link" data-scroll-target="#check-what-crosses-an-interface">Check what crosses an interface</a></li>
+  </ul></li>
+  <li><a href="#from-a-uart-verification-failure-to-a-standalone-c-tool" id="toc-from-a-uart-verification-failure-to-a-standalone-c-tool" class="nav-link" data-scroll-target="#from-a-uart-verification-failure-to-a-standalone-c-tool">Developing and documenting a verification workflow</a></li>
+  <li><a href="#passing-work-between-specialists" id="toc-passing-work-between-specialists" class="nav-link" data-scroll-target="#passing-work-between-specialists">Passing work between specialists</a>
+  <ul class="collapse">
+  <li><a href="#bounded-socio-specialized-agent-cooperation" id="toc-bounded-socio-specialized-agent-cooperation" class="nav-link" data-scroll-target="#bounded-socio-specialized-agent-cooperation">Bounded socio-specialized agent cooperation</a></li>
+  <li><a href="#multiphysics-solver-handoffs" id="toc-multiphysics-solver-handoffs" class="nav-link" data-scroll-target="#multiphysics-solver-handoffs">Multiphysics solver handoffs</a></li>
+  <li><a href="#asynchronous-agent-coordination" id="toc-asynchronous-agent-coordination" class="nav-link" data-scroll-target="#asynchronous-agent-coordination">Asynchronous agent coordination</a></li>
+  <li><a href="#context-runtime-specification" id="toc-context-runtime-specification" class="nav-link" data-scroll-target="#context-runtime-specification">Context runtime specification</a></li>
+  <li><a href="#tool-workbench-preservation-review" id="toc-tool-workbench-preservation-review" class="nav-link" data-scroll-target="#tool-workbench-preservation-review">Tool workbench preservation review</a></li>
+  </ul></li>
+  <li><a href="#following-meaning-through-revisions" id="toc-following-meaning-through-revisions" class="nav-link" data-scroll-target="#following-meaning-through-revisions">Following meaning through revisions</a>
+  <ul class="collapse">
+  <li><a href="#concept-lineage" id="toc-concept-lineage" class="nav-link" data-scroll-target="#concept-lineage">Concept lineage</a></li>
+  <li><a href="#conceptual-provenance" id="toc-conceptual-provenance" class="nav-link" data-scroll-target="#conceptual-provenance">Conceptual provenance</a></li>
+  <li><a href="#governed-concept-index-and-typed-concept-graph" id="toc-governed-concept-index-and-typed-concept-graph" class="nav-link" data-scroll-target="#governed-concept-index-and-typed-concept-graph">Governed Concept Index and Typed Concept Graph</a></li>
+  <li><a href="#observable-recording-and-verified-refinement" id="toc-observable-recording-and-verified-refinement" class="nav-link" data-scroll-target="#observable-recording-and-verified-refinement">Observable recording and verified refinement</a></li>
+  <li><a href="#mapping-occurrences-and-attempting-a-return" id="toc-mapping-occurrences-and-attempting-a-return" class="nav-link" data-scroll-target="#mapping-occurrences-and-attempting-a-return">Mapping occurrences and attempting a return</a></li>
+  </ul></li>
+  <li><a href="#checking-what-survives-a-transition" id="toc-checking-what-survives-a-transition" class="nav-link" data-scroll-target="#checking-what-survives-a-transition">Checking what survives a transition</a>
+  <ul class="collapse">
+  <li><a href="#temporal-revalidation" id="toc-temporal-revalidation" class="nav-link" data-scroll-target="#temporal-revalidation">Temporal revalidation</a></li>
+  <li><a href="#semantic-assurance-across-transitions" id="toc-semantic-assurance-across-transitions" class="nav-link" data-scroll-target="#semantic-assurance-across-transitions">Semantic assurance across transitions</a></li>
+  <li><a href="#relational-domain-ontology-assurance" id="toc-relational-domain-ontology-assurance" class="nav-link" data-scroll-target="#relational-domain-ontology-assurance">Relational domain ontology assurance</a></li>
+  </ul></li>
+  <li><a href="#reconstructing-earlier-work" id="toc-reconstructing-earlier-work" class="nav-link" data-scroll-target="#reconstructing-earlier-work">Reconstructing earlier work</a></li>
+  <li><a href="#workflows-recovered-from-earlier-repositories-and-worktrees" id="toc-workflows-recovered-from-earlier-repositories-and-worktrees" class="nav-link" data-scroll-target="#workflows-recovered-from-earlier-repositories-and-worktrees">Workflows recovered from earlier repositories and worktrees</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Workflow atlas</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Fernando Lessa Magalhães </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 3, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>I study how an engineering question determines the order of work. A verification model defines what to expect. A simulator, measurement or solver supplies an observation. The interesting decisions come where these meet. What must the first stage record for the next one to use it, and what would make me revise the procedure? I trace these investigations in the <a href="../../../content/docs/workflows/activity-record.html">Group 6 engineering activity record</a> and its <a href="../../../content/docs/workflows/activity-record.html#development-through-the-year">timeline</a>.</p>
+<section id="framing-a-question" class="level2">
+<h2 class="anchored" data-anchor-id="framing-a-question">Framing a question</h2>
+<section id="tackling-the-space" class="level3">
+<h3 class="anchored" data-anchor-id="tackling-the-space">Tackling the Space</h3>
+<p>I began the specification by asking what the downstream decision depends on. For a scoreboard this means identifying the requirement behind a comparison. For a beamformer it means choosing a fault and asking where its effect can be observed. I worked those questions into ten principles and used the proposed demonstrator to show how a principle changes the scope of an experiment. <a href="../../../content/docs/research/foundations/foundation-and-purpose.html">Read the study</a></p>
+</section>
+<section id="prototime" class="level3">
+<h3 class="anchored" data-anchor-id="prototime">Prototime</h3>
+<p>In Prototime I take one assumption into a small trial. I record what prompted the trial, how I represented the assumption, what happened when I exercised it, and which question I would change as a result. Those notes give the next prototype a reason to exist. <a href="../../../content/docs/research/foundations/foundation-and-purpose.html">Read the study</a></p>
+</section>
+<section id="explanation-and-teaching-as-engineering-operations" class="level3">
+<h3 class="anchored" data-anchor-id="explanation-and-teaching-as-engineering-operations">Explanation and teaching as engineering operations</h3>
+<p>I used explanation as a check on the design of the investigation. When writing up a comparison, could I show where the expected value came from, when I sampled the observation, and which decision depended on their agreement? In the work plan I made that ability to explain the result one of the criteria for completing a case. <a href="../../../content/group-6-work-plan.html">Read the study</a></p>
+</section>
+<section id="analytical-premise-challenge-and-archive-review" class="level3">
+<h3 class="anchored" data-anchor-id="analytical-premise-challenge-and-archive-review">Analytical premise challenge and archive review</h3>
+<p>I defined the unit before counting archive activity. One request can produce several messages, tool calls and delegated tasks. I kept the counting and deduplication rules alongside the queries. For the archive index I checked 2,708 timeline rows against the underlying session, message and tool records, comparing 19,080 fields. I also checked sampled excerpts against their source text. This let me distinguish a real gap in the historical material from a row or field lost in the export.</p>
+</section>
+</section>
+<section id="from-coursework-to-verification-questions" class="level2">
+<h2 class="anchored" data-anchor-id="from-coursework-to-verification-questions">From coursework to verification questions</h2>
+<section id="describe-a-circuit-and-its-reference-model" class="level3">
+<h3 class="anchored" data-anchor-id="describe-a-circuit-and-its-reference-model">Describe a circuit and its reference model</h3>
+<p>I compared three VHDL descriptions of the same multiplexer before moving on to clocked storage. With RAM and a real-time clock, the question became when to apply an input and when to sample the result. I set that order in file-driven testbenches so that I could distinguish a difference in the circuit from a difference in when I sampled it.</p>
+<p>For the RF predistortion proposal I specified that a lookup table and a memory polynomial should receive the same input vectors. That gave the proposed regressions a common basis for studying word length, overflow and pipeline timing alongside FPGA cost. In the April design review I followed a different question through the feedback loop. Which input sample does a Python prediction belong to by the time the corresponding RTL output reaches the scoreboard? That question determines how to align the two streams before comparing their arithmetic.</p>
+</section>
+<section id="trace-instructions-across-processor-designs" class="level3">
+<h3 class="anchored" data-anchor-id="trace-instructions-across-processor-designs">Trace instructions across processor designs</h3>
+<p>I kept the program fixed across three 32-bit MIPS implementations in Verilog. The same memory image drove each implementation in Vivado XSim, and a store to a known address supplied a common landmark in the results. In the multicycle case I followed the controller through twelve states. In the pipeline I located a store and a younger jump in different stages at the same instant. I wrote down how to reproduce the runs and used Tcl scripts to select signals and time windows in GTKWave. Across the three reports I paired annotated traces with schematics and I/O tables so I could explain where each processor was when it executed the same instruction.</p>
+<p>I also organized the surrounding AI-assisted work into ten specialist profiles, including RTL architecture, interface integration, verification and waveform analysis. For waveform analysis, I specified which simulation produces the VCD and which signals to inspect for a stall, a flush or a writeback. That gives the specialist a question about the processor to answer and a way to point to the cycle that supports the answer.</p>
+<p>For the single-cycle RISC-V core I encoded a verification program in ROM, specified its expected register and memory signature, and used a SystemVerilog testbench and Vivado XSim to read that signature. For OpenMIPS I wanted to know where control goes when an exception interrupts normal execution. I traced exception entry and return through the CP0 status, cause and exception program counter registers to the logic that selects the next program counter.</p>
+</section>
+<section id="decide-what-a-testbench-must-see" class="level3">
+<h3 class="anchored" data-anchor-id="decide-what-a-testbench-must-see">Decide what a testbench must see</h3>
+<p>I first used a teaching deck covering nine UVM chapters to explain who generates a transaction, who drives it and who observes it. I paired it with a UART microarchitecture study so those roles could be followed into an actual design. In the later testbench I used two bus-functional models, one for the serial line and one for the register interface. Where an observation came from determined which question it could answer.</p>
+<p>For the direct-mapped cache, I instrumented an eight-block model and ran a sequence in XSim that revisited addresses sharing an index. I used the access sequence and the counters together to identify when one block replaced another. For the eight-input interrupt controller, I used the XSim waveform to trace a request through polling and priority selection, then followed the handshake to see when the processor acknowledged it.</p>
+</section>
+<section id="check-what-crosses-an-interface" class="level3">
+<h3 class="anchored" data-anchor-id="check-what-crosses-an-interface">Check what crosses an interface</h3>
+<p>I began the AXI4-Lite work by assigning ownership to four registers. Two took writes from the bus and two took their values from external inputs. That distinction supplied the expected behavior for the SystemVerilog testbench and its XSim log. I then connected a master and carried the earlier checks into a twelve-case self-checking exercise. With both ends of the interface in the testbench, I could check transaction timing, timeouts and error responses.</p>
+<p>To study a clock-domain crossing, I gave two designs the same practical problem, a source producing events faster than a destination could sample them. For a latest-value sampler I counted source events and observations. For a request-and-acknowledge bridge I counted accepted transfers and measured latency in destination clocks. Keeping those definitions with the raw measurements and the Vivado and Yosys outputs made the two designs intelligible side by side.</p>
+<p>In September I carried those questions into the Group 6 work on AI-assisted engineering. For the UART, concept, built-in self-test and timing cases, I asked what a specialist would need to observe and which part of its result the next specialist could rely on.</p>
+</section>
+</section>
+<section id="from-a-uart-verification-failure-to-a-standalone-c-tool" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-uart-verification-failure-to-a-standalone-c-tool">Developing and documenting a verification workflow</h2>
+<p>I began with the architecture diagrams and the original SystemVerilog testbench. I used GPT-5.4 to review the RTL and simulation environment and to develop the documentation plan. I traced a transaction through the driver, monitor and scoreboard, then used the working receive path as a reference for completing the transmit side. I also changed the stopping rule. The test had to wait for the scoreboards to account for every generated transaction. That gave the later baud-rate and parity experiments a meaningful baseline. <a href="../../../worktree/software/Code-example/README.html">Implementation and worked example</a> · <a href="../../../worktree/hardware/UART/docs/verification/sim_extension_results.html">UART verification results</a></p>
+<p>Vivado compiled the SystemVerilog with xvlog, elaborated the design with xelab and ran the selected UVM test in XSim. For the boundary test, a Tcl script captured signal changes in VCD format. I documented a GTKWave view that opens the capture with the relevant signals and time marker selected. That gives the reader a timing window around the event. The scoreboard log gives the instant to look for. I wanted to select the event once and recover the signal values at that instant without relying on the project task runner. I considered Python, compared C with C++, and chose a standalone C++ program. I used AI to implement and revise it against saved runs. One log began with successful comparisons. That detail changed the selection rule in the reader before any waveform lookup took place.</p>
+<p>I traced the observation paths in the architecture study and recorded each testbench extension alongside the behavior it changed. For the waveform guide I grouped signals according to the question I wanted to answer. To correlate an event I selected its timestamp, took the last recorded change of each relevant signal at or before that instant, and interpreted those values together. In the 16-page report, I used two architecture figures to identify the signals before examining them in a third figure from the waveform. I indexed the inputs and tools so the procedure could be repeated for another event. <a href="../../../worktree/hardware/UART/docs/verification/sim_architecture_study.html">Architecture study</a> · <a href="../../../worktree/hardware/UART/docs/verification/incremental_changes_from_original_snapshot.html">Incremental change record</a> · <a href="../../../worktree/hardware/UART/docs/verification/waves/baud_boundary_wave_guide.html">Waveform guide</a></p>
+<p>The original verification tree contained 904 lines of SystemVerilog in 19 files. The submitted tree contained 1,598 lines in 21 files, including comments and blank lines in both counts. I extended the transmit path and added cases that exercise baud rate and parity. Those tests generated four simulator logs and a 682,292-line waveform capture. I can now start with a single event in the log and recover the signal values I need to interpret it.</p>
+</section>
+<section id="passing-work-between-specialists" class="level2">
+<h2 class="anchored" data-anchor-id="passing-work-between-specialists">Passing work between specialists</h2>
+<section id="bounded-socio-specialized-agent-cooperation" class="level3">
+<h3 class="anchored" data-anchor-id="bounded-socio-specialized-agent-cooperation">Bounded socio-specialized agent cooperation</h3>
+<p>I framed a Vivado assignment around one operation and specified which observation the specialist should return. The task and result have separate JSON contracts. I specified a Tcl interface for the operation and a SQLite schema for storing the specialist’s observation with the conditions under which it held. That division gives the reviewer a concrete question to ask before reusing a result. Which operation produced this observation, and does the next task require the same one? <a href="../../../content/docs/workflows/vivado/README.html">Read the study</a></p>
+</section>
+<section id="multiphysics-solver-handoffs" class="level3">
+<h3 class="anchored" data-anchor-id="multiphysics-solver-handoffs">Multiphysics solver handoffs</h3>
+<p>In CST I began the handoff with a two-port transmission-line model and specified which traces the solver should return. The four scattering parameters, geometry and run log let me put each trace back in the context of the model and the stopping condition. In COMSOL I designed the handoff around a second client. One client built and solved the model through the Java API and the other opened it for inspection. I compared the computed field with an analytical solution. <a href="../../../content/docs/workflows/activity-record.html#cst-two-port">CST run and model views</a> · <a href="../../../content/docs/workflows/activity-record.html#comsol-laplace">COMSOL benchmark and field</a></p>
+</section>
+<section id="asynchronous-agent-coordination" class="level3">
+<h3 class="anchored" data-anchor-id="asynchronous-agent-coordination">Asynchronous agent coordination</h3>
+<p>I used a manual state change in a scheduling trial to examine what each participant knew when it acted. One read the issue before the change and two read it afterwards. Reconstructing the sequence required the issue revision each had seen. I carried that requirement into the coordination design so an independent task could proceed while a disputed dependency remained open.</p>
+</section>
+<section id="context-runtime-specification" class="level3">
+<h3 class="anchored" data-anchor-id="context-runtime-specification">Context runtime specification</h3>
+<p>I specified how an incoming event, its competing interpretations and a later correction should affect the graph passed to the next model action. I designed trials that swapped timestamps or introduced similar wording to test whether the next decision followed the relevant experience. A separate branch tested where a prior correction still applied. The Erlang prototype exercised fourteen tests, including interruption before a commit and after a commit but before the reply. I recorded the reason for each scenario separately from the Erlang implementation so I could revisit the same decision in a different runtime.</p>
+</section>
+<section id="tool-workbench-preservation-review" class="level3">
+<h3 class="anchored" data-anchor-id="tool-workbench-preservation-review">Tool workbench preservation review</h3>
+<p>I compared two execution histories that could leave the same message on screen. In one, a job was still running. In the other, the provider retained the last message after the job had ended. I used the pair to specify what a status reporter needs to observe about process lifetime before the interface can tell its reader what is happening.</p>
+</section>
+</section>
+<section id="following-meaning-through-revisions" class="level2">
+<h2 class="anchored" data-anchor-id="following-meaning-through-revisions">Following meaning through revisions</h2>
+<section id="concept-lineage" class="level3">
+<h3 class="anchored" data-anchor-id="concept-lineage">Concept lineage</h3>
+<p>I followed the term Context through its first use, a correction and a later use. I kept the surrounding exchange at each point and arranged the successive interpretations into a tree. That let a reader examine which change of meaning had altered the direction of the work.</p>
+</section>
+<section id="conceptual-provenance" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-provenance">Conceptual provenance</h3>
+<p>I traced an explanation forward to a decision that used it. For each reuse I recorded which part of the earlier formulation still applied and which part acquired a different meaning in the new domain. A derived-from relation lets a later reader retrieve the earlier reasoning and consider the same choice.</p>
+</section>
+<section id="governed-concept-index-and-typed-concept-graph" class="level3">
+<h3 class="anchored" data-anchor-id="governed-concept-index-and-typed-concept-graph">Governed Concept Index and Typed Concept Graph</h3>
+<p>I worked from an 18-record pilot to a local Python and SQLite mock-up. A source occurrence, a measured co-occurrence and a proposed interpretation each have a distinct record. The graph projection can therefore keep an isolated concept visible and show which passages contributed to a displayed edge. A reader has a way to examine the interpretation as well as the drawing. <a href="../../../worktree/software/ci-digital-concept-index/README.html">Read the study</a></p>
+</section>
+<section id="observable-recording-and-verified-refinement" class="level3">
+<h3 class="anchored" data-anchor-id="observable-recording-and-verified-refinement">Observable recording and verified refinement</h3>
+<p>I read the existing definition alongside its use in a specific project document. I marked the scope of the proposed change and kept the earlier wording available for comparison. Once the intended meaning was shared I could amend the definition. An unsettled interpretation stayed available as a candidate for another reading.</p>
+<p>I applied that method to Session, Content and Worktree. For Session, I kept the existing roles, marked their scope as local and added the link to the project ontology. For Content, I kept purpose and origin as the criteria for interpreting a file even when it moved between folders. For Worktree, I could establish that hardware and software were child directories. To define their conceptual relationship I needed evidence beyond their position in the tree.</p>
+</section>
+<section id="mapping-occurrences-and-attempting-a-return" class="level3">
+<h3 class="anchored" data-anchor-id="mapping-occurrences-and-attempting-a-return">Mapping occurrences and attempting a return</h3>
+<p>I shortened an engineering exchange twice and used the ability to continue it as the test. The first version retained the correction. In the second I encoded which response it modified, checked the relation with cvc5, and queried the target with SWI-Prolog. A fresh agent then continued the inquiry from that reduced account. The two versions made it possible to ask which part of a correction has to travel with its wording. <a href="../../../content/docs/research/foundations/return-to-the-opening-specification.html">Read the study</a></p>
+</section>
+</section>
+<section id="checking-what-survives-a-transition" class="level2">
+<h2 class="anchored" data-anchor-id="checking-what-survives-a-transition">Checking what survives a transition</h2>
+<section id="temporal-revalidation" class="level3">
+<h3 class="anchored" data-anchor-id="temporal-revalidation">Temporal revalidation</h3>
+<p>A Wi-Fi observation that had aged before use led me to model two times separately, when a value was measured and when an action would take effect. I used a C probe on Android to sample four requested periods, 200 iterations apiece. I used C++ to calculate freshness, Prolog rules to decide when an observation could be used, Tcl to run the study and SQL to query the results. I included the measurements and twelve source listings, 855 lines with tests, so a reader could follow a timing claim back to its calculation. <a href="../../../content/docs/research/temporal-coherence-study.html">Read the study</a></p>
+</section>
+<section id="semantic-assurance-across-transitions" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-assurance-across-transitions">Semantic assurance across transitions</h3>
+<p>For each transition I paired two artifacts, such as a requirement and its specification or a design and its test. I wrote down what the first one required the second to preserve, then compared that expectation with the downstream artifact. By recording where the meaning changed, I could take the next revision back to that particular transition. <a href="../../../content/group-6-work-plan.html">Read the study</a></p>
+</section>
+<section id="relational-domain-ontology-assurance" class="level3">
+<h3 class="anchored" data-anchor-id="relational-domain-ontology-assurance">Relational domain ontology assurance</h3>
+<p>I set out a review that follows a design decision from its purpose and requirement through to verification. At each stage I ask which relationship carries the original purpose forward and where the next artifact expresses it. I call a weakening of this link semantic traceability decay. When a check passes locally and the original engineering question is still open, I trace the requirement forward to find the first transition where its meaning changed. <a href="../../../content/docs/research/relational-domain-ontology.html">Read the study</a></p>
+</section>
+</section>
+<section id="reconstructing-earlier-work" class="level2">
+<h2 class="anchored" data-anchor-id="reconstructing-earlier-work">Reconstructing earlier work</h2>
+<p><strong>Process and Evolution of Knowing.</strong> When a term changes meaning partway through an investigation, the reviewer traces the affected decisions back to the last interpretation the participants shared. In one exchange, an assistant placed development under storage. Revisiting the original distinction restored them as separate contexts and let the investigation continue with a corrected account of their relationship.</p>
+<p><strong>Raw transcript, marked reconstruction and derived analysis.</strong> I preserve the original exchange in sequence. I then reconstruct how the decisions followed from one another, link each passage to its source and develop my interpretation separately. Parallel reviewers can compare those readings, locate a difference precisely and carry it into the next review.</p>
+</section>
+<section id="workflows-recovered-from-earlier-repositories-and-worktrees" class="level2">
+<h2 class="anchored" data-anchor-id="workflows-recovered-from-earlier-repositories-and-worktrees">Workflows recovered from earlier repositories and worktrees</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Workflow</th>
+<th>Development and engineering result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cognitive Foundry</td>
+<td>In version 1.2 I gave two agents different responsibilities. The first takes an engineer’s initial question, identifies terms with competing readings and writes down assumptions, dependencies and interface contracts. It compares shorter restatements to catch changes in meaning. The second receives the task, the required output and the observation that would satisfy each acceptance criterion.</td>
+</tr>
+<tr class="even">
+<td>Repository intake and adaptation</td>
+<td>Given a new hardware repository, the reviewer locates the design under test, its testbench and the expected simulator. For each requirement or assumption, the reviewer identifies its source and the smallest reproducible check. Before adapting the test infrastructure, the reviewer separates reusable checks from crossbar-specific signal conventions and specifies distinct logs for building and testing the new design.</td>
+</tr>
+<tr class="odd">
+<td>Provider semantics in software translation</td>
+<td>When adapting software to SQL Server, I asked what a caller can carry from one operation into the next. Catalog objects survive the end of a call, while requests and sessions have their own lifetimes. Mapping those lifetimes exposed a contract problem for the translation layer. Starting a process for each call gives the caller no continuing session in which to complete a transaction begun earlier.</td>
+</tr>
+<tr class="even">
+<td>Specialist capability exchange</td>
+<td>A specialist returns a JSON record of the assigned task, the operation it tried, the conditions of the check and what it observed. I assigned the Tcl tool two tasks, checking the record against its contract and importing it into SQLite. A later check gets its own identifier, so the next specialist can compare two observations of the same capability, including the circumstances under which each held.</td>
+</tr>
+<tr class="odd">
+<td>Standards and claim review</td>
+<td>When I use a standard or research paper to support an engineering claim, I record the passage, its edition where applicable and the conditions under which the claim holds. I distinguish a published definition from a project observation, an interpretation or a proposal. If the reference changes, a reviewer can identify which part of the argument depends on it.</td>
+</tr>
+<tr class="even">
+<td>Runtime inference experiments</td>
+<td>I designed seven stages around a fixed set of model weights. The baseline measures the answer and cost of one invocation. Later stages introduce revision across rounds, independent samples, candidate selection, observations from tools, search and persistent memory. For example, separate sampling and selection stages let me ask whether a gain came from generating more candidates or choosing among them.</td>
+</tr>
+<tr class="odd">
+<td>Semantic assertion checking</td>
+<td>I supplied a rule engine with controlled facts and versioned assertion sets. A common reasoning kernel applied the rules, classified each outcome and recorded the inputs and derivation behind it. Two fresh processes reproduced the same findings. I could trace each conclusion, including how the checker handled incomplete or contradictory facts.</td>
+</tr>
+<tr class="even">
+<td>Adaptive system observation</td>
+<td>I designed a read-only observation workflow for Linux. A Go collector takes a bounded sample of the host. An OpenCode agent considers competing explanations and assigns a specialist the follow-up measurement most likely to distinguish them. The specialist records the measurement conditions, any signal that was lost and the influence of collection itself.</td>
+</tr>
+<tr class="odd">
+<td>Agent-state reconstruction and replay</td>
+<td>To reconstruct what an agent could know when it made a decision, I specified a reducer that computes the state from events in their recorded order. An investigator can replay up to the decision, branch at that point and substitute a different next event. Comparing the two states isolates what the alternative event would have changed.</td>
+</tr>
+<tr class="even">
+<td>Comparison across representations</td>
+<td>Tcl and SQL independently located the same occurrence in an input identified by its hash. That gave the comparison a fixed reference while the representation changed. A related experiment produced a graph of 58 records and 58 typed edges. With that graph, I could compare the relationships encoded in the projection with the records they came from.</td>
+</tr>
+<tr class="odd">
+<td>Verification from design intent to test evidence</td>
+<td>I took the crossbar requirements into a verification constitution, a common test-vector format and an adapter contract mapping those vectors to design signals. Two suite levels address different questions. Nominal cases check the expected behavior of the crossbar. Injected faults check whether the verification setup can detect a specified deviation and report where it occurred.</td>
+</tr>
+<tr class="even">
+<td>Agent-driven FPGA builds</td>
+<td>I specified how a build agent should take hardware descriptions and constraints through Xilinx ISE, from synthesis and implementation through timing analysis to bitstream generation. A separate log at each stage lets a specialist locate the last completed step, inspect the relevant input or report and decide where to resume an interrupted build.</td>
+</tr>
+<tr class="odd">
+<td>EDA runtime architecture study</td>
+<td>I followed Vivado startup from the shell wrapper to the native executable, then traced how Tcl registers commands, checks arguments and hands operations to native components. I found more than 200 command-registration matches in the Tcl layer. A specialist can use those maps to trace the implementation of a command, its launch environment or a shared-library dependency.</td>
+</tr>
+<tr class="even">
+<td>Documentation-grounded BIST preparation</td>
+<td>I inventoried 1,133 PDF paths and found 79 readable documents for preparing built-in self-test tasks. Using the Cadence logic and memory test guides, I asked four questions about the beamformer. Which block is under test? What drives it? Where can I observe its response? Which fault would that response reveal? Those choices determine what the proposed self-test could establish.</td>
+</tr>
+<tr class="odd">
+<td>Rootless language toolbox</td>
+<td>The rootless Podman build packaged pinned engineering tools so local workflows could invoke them in a common environment. Its built-in suite exercised every installed family on small inputs, including Tcl, SWI-Prolog, Z3 and the C and C++ compilers. Four separate initialization exchanges then returned matching replies from the Tcl and Go language servers and their Model Context Protocol interfaces. <a href="../../../worktree/software/Code-example/language-toolbox/build-record.html">Build and runtime results</a></td>
+</tr>
+<tr class="even">
+<td>Command lifecycle supervision</td>
+<td>I used eighteen hook cases to find where a command could outlive the interface reporting its status. I used the cases to separate three responsibilities. The runner owns the process, the supervisor directs a stop request to a specific command, and the terminal displays its state. Recording the event sequence for each case made it possible to trace an ambiguous status back to the component that produced it.</td>
+</tr>
+<tr class="odd">
+<td>Network experiment and rollback</td>
+<td>I designed the network experiments around deterministic Go workers. A controller captures the baseline and binds the change, expected observations, stop conditions and rollback steps into one run. A remote worker carries out the assigned operation. If contact breaks, the run ledger identifies the last observed step, and the rollback procedure checks the restored network state before recording completion.</td>
+</tr>
+<tr class="even">
+<td>Offline node recovery</td>
+<td>To recover a stale Git workspace, I defined seven states. The operator first fetches the remote baseline, inventories the local changes and decides which ones to keep, revise or discard before reconciling the branch and index. In the worked case, I recovered a branch with no commits against a three-file remote tree. The operator makes a separate publication decision after reconciliation.</td>
+</tr>
+<tr class="odd">
+<td>Filtered Quarto publication</td>
+<td>The publication workflow builds the public reader from two explicit selections, one for pages and one for downloadable resources. A Quarto filter preserves links to selected material and renders other references as plain text. A staging script assembles the rendered pages, browser libraries, resources and search index so the editor can inspect both navigation and search before distribution.</td>
+</tr>
+</tbody>
+</table>
+<p>I used the archive observatory to revisit earlier engineering decisions and an Erlang prototype with fourteen tests to exercise the context runtime. I also traced changes in how I used AI across the projects. In SQL Server I organized the vocabulary by domain so an agent can recover what a term meant where it was used. <a href="../../../content/docs/workflows/vocabulary.html">Contextual vocabulary</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cidigital-inatel\.github\.io\/sd392-t25s2-group6\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

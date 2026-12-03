@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Fernando Lessa Magalhães">
+<meta name="dcterms.date" content="2026-12-02">
+
+<title>provenance-and-assurance – CI-DIGITAL Group 6</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-3136beabf4658144bcff159443fc8fbc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.querySelector("#title-block-header .quarto-title");
+  if (!title || title.querySelector(".document-type-label") || document.querySelector(".research-home")) return;
+
+  const heading = title.querySelector("h1.title")?.textContent.trim() || "";
+  const path = decodeURIComponent(window.location.pathname);
+  let label = "Reference";
+  let color = "secondary";
+
+  const localType = document.querySelector('meta[name="ci-document-type"]')?.content;
+  if (localType) [label, color] = [localType, "dark"];
+  else if (heading === "CI-DIGITAL Group 6" || heading === "Engineering Workflows with Agentic Systems") [label, color] = ["Project", "primary"];
+  else if (path.endsWith("/content/group-6-work-plan.html")) [label, color] = ["Work Plan", "warning"];
+  else if (path.endsWith("/ONTOLOGY.html")) [label, color] = ["Common Ontology", "info"];
+  else if (path.endsWith("/content/docs/approach.html")) [label, color] = ["Technical Approach", "info"];
+  else if (path.endsWith("/worktree/papers/notes/MANIFEST.html")) [label, color] = ["Author's Manifest", "primary"];
+  else if (path.includes("/content/docs/cases/")) [label, color] = ["Case Study", "info"];
+  else if (path.includes("/content/docs/research/")) [label, color] = ["Research", "info"];
+  else if (path.endsWith("/content/docs/workflows/activity-record.html")) [label, color] = ["Engineering activity record", "primary"];
+  else if (path.includes("/content/docs/workflows/")) [label, color] = ["Workflow Study", "success"];
+  else if (path.includes("/worktree/hardware/UART/")) [label, color] = ["UART Engineering", "success"];
+  else if (path.includes("/worktree/software/")) [label, color] = ["Software Study", "success"];
+
+  const element = document.createElement("span");
+  element.className = `badge bg-${color} document-type-label`;
+  element.textContent = label;
+  title.prepend(element);
+});
+</script>
+
+
+<link rel="stylesheet" href="../../../../quarto/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title"><span class="site-title-main">CI-DIGITAL</span><span class="site-title-subtitle">Group 6</span></span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../content/docs/workflows/activity-record.html"> 
+<span class="menu-text">Activity record</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-workflows" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Workflows</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-workflows">    
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/workflows/index.html">
+ <span class="dropdown-text">Workflow Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/workflows/transactions.html">
+ <span class="dropdown-text">Transactions and Coordination</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/workflows/concept-formation.html">
+ <span class="dropdown-text">Concept Formation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/workflows/representations.html">
+ <span class="dropdown-text">Representations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/workflows/evolution.html">
+ <span class="dropdown-text">Evolution of the Work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/workflows/vocabulary.html">
+ <span class="dropdown-text">Contextual Vocabulary</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../content/docs/cases/index.html"> 
+<span class="menu-text">Engineering Cases</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../../../content/group-6-work-plan.html">
+ <span class="dropdown-text">Work Plan</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../content/docs/approach.html">
+ <span class="dropdown-text">Technical Approach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../worktree/papers/notes/MANIFEST.html">
+ <span class="dropdown-text">Author’s Manifest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/cidigital-inatel/sd392-t25s2-group6">
+ <span class="dropdown-text">Institutional repository</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#execution-identity" id="toc-execution-identity" class="nav-link active" data-scroll-target="#execution-identity">Execution Identity</a></li>
+  <li><a href="#source-to-text-fidelity" id="toc-source-to-text-fidelity" class="nav-link" data-scroll-target="#source-to-text-fidelity">Source-to-Text Fidelity</a></li>
+  <li><a href="#provenance-separation" id="toc-provenance-separation" class="nav-link" data-scroll-target="#provenance-separation">Provenance Separation</a></li>
+  <li><a href="#evidence-classes" id="toc-evidence-classes" class="nav-link" data-scroll-target="#evidence-classes">Evidence Classes</a></li>
+  <li><a href="#recoverable-evidence-sets" id="toc-recoverable-evidence-sets" class="nav-link" data-scroll-target="#recoverable-evidence-sets">Recoverable Evidence Sets</a></li>
+  <li><a href="#lineage-and-isf" id="toc-lineage-and-isf" class="nav-link" data-scroll-target="#lineage-and-isf">Lineage and ISF</a></li>
+  <li><a href="#release-assurance-argument" id="toc-release-assurance-argument" class="nav-link" data-scroll-target="#release-assurance-argument">Release Assurance Argument</a></li>
+  <li><a href="#release-evidence-freeze" id="toc-release-evidence-freeze" class="nav-link" data-scroll-target="#release-evidence-freeze">Release Evidence Freeze</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Provenance and Assurance</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Fernando Lessa Magalhães </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 2, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="execution-identity" class="level2">
+<h2 class="anchored" data-anchor-id="execution-identity">Execution Identity</h2>
+<p>Acquisition obtains/authenticates source material. Derivation transforms registered artifact versions. They are different activities and never share an untyped execution string.</p>
+<p>Every acquisition resolves:</p>
+<pre class="text"><code>activity -&gt; procedure version
+         -&gt; tool version(s) or explicit no-tool rationale
+         -&gt; configuration version
+         -&gt; environment version
+         -&gt; actor + start/end
+         -&gt; source locator + authentication/completeness
+         -&gt; acquisition artifact -&gt; source version</code></pre>
+<p>The selected configuration must be explicitly applicable to the activity’s procedure and each linked tool. Source routing is a separate reviewer/rationale/date/version decision history; the latest unsuperseded decision is current.</p>
+<p>Every derivation resolves:</p>
+<pre class="text"><code>run -&gt; input artifact membership/order/exact observed identity state+hash+rationale
+    -&gt; procedure version
+    -&gt; tool version membership/order or explicit no-tool rationale
+    -&gt; configuration version
+    -&gt; environment version
+    -&gt; actor + start/end + log/evidence
+    -&gt; output artifact membership/order/hash
+    -&gt; concrete rows with the same artifact/run IDs</code></pre>
+<p>The selected source artifacts for extraction, segmentation, normalization, tokenization, n-gram generation, aggregation, observation construction, release packaging, and approval-package finalization must exactly match the run-input artifact set. Each input explicitly repeats the artifact’s observed identity state, hash, and unavailable rationale; omission is invalid and no Python default silently fills the tuple. The database checks the full tuple plus procedure/tool configuration applicability and producer/run/output consistency. The Python validator independently recomputes those comparisons and retained local source bytes.</p>
+</section>
+<section id="source-to-text-fidelity" class="level2">
+<h2 class="anchored" data-anchor-id="source-to-text-fidelity">Source-to-Text Fidelity</h2>
+<p>Plain and Markdown adapters import UTF-8 text as-is. External extraction imports text produced elsewhere and requires the generic derivation envelope plus adapter profile, page/object-to-output span map, reading order, quality state, warnings, unreadable regions, and uncertainty. An extracted text binds its exact source version and source artifact input and retains a recomputable UTF-8 hash in <code>artifact_content_identities</code>, keyed by output artifact, producer run, content role, algorithm, and canonicalization. That byte-level content identity is deliberately distinct from the canonical extraction-bundle artifact identity. Every span repeats the chain and stays inside the text; every segment selects that text artifact as a derivation input, uses the same source/text and one covering span, and equals the exact half-open text slice. Corrected text and spans use new IDs and explicit correction links. The original is never overwritten.</p>
+</section>
+<section id="provenance-separation" class="level2">
+<h2 class="anchored" data-anchor-id="provenance-separation">Provenance Separation</h2>
+<ul>
+<li>user and assistant segments remain distinct in every measure;</li>
+<li>quoted text uses origin <code>quotation</code>, identifies <code>quoted_source_version_id</code>, and does not count as user-authored vocabulary;</li>
+<li>files and code retain file/code roles rather than dialogue ownership;</li>
+<li>tool output is evidence of a tool run, not an authenticated external original;</li>
+<li>summaries are derived evidence and cannot replace source bytes;</li>
+<li>null authenticated session IDs remain null; dates never become sessions.</li>
+</ul>
+</section>
+<section id="evidence-classes" class="level2">
+<h2 class="anchored" data-anchor-id="evidence-classes">Evidence Classes</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>E-SOURCE</code></td>
+<td>Authenticated exact source/version or a segment from it.</td>
+</tr>
+<tr class="even">
+<td><code>E-DERIVED</code></td>
+<td>Exact artifact, actual producing derivation, registered output, and compatible result hash.</td>
+</tr>
+<tr class="odd">
+<td><code>E-DOMAIN</code></td>
+<td>Typed normative/authoritative domain warrant and same authenticated source version are mandatory; informative warrants do not qualify.</td>
+</tr>
+<tr class="even">
+<td><code>E-PROJECT</code></td>
+<td>Approved versioned CI-DIGITAL requirement is mandatory.</td>
+</tr>
+<tr class="odd">
+<td><code>E-ANNOTATION</code></td>
+<td>Interpretation only; never qualifying domain/project warrant.</td>
+</tr>
+<tr class="even">
+<td><code>E-REVIEW</code></td>
+<td>Review/adjudication act; cannot create technical support circularly.</td>
+</tr>
+<tr class="odd">
+<td><code>E-CHECK</code></td>
+<td>Verification/validation result; pass/fail remains in the result record.</td>
+</tr>
+<tr class="even">
+<td><code>E-DECISION</code></td>
+<td>Authorized governance action; approval does not prove the property.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="recoverable-evidence-sets" class="level2">
+<h2 class="anchored" data-anchor-id="recoverable-evidence-sets">Recoverable Evidence Sets</h2>
+<p><code>aggregate_measure_evidence</code>, <code>observation_edge_evidence</code>, and <code>similarity_signal_evidence</code> normalize exact evidence/source/segment membership. If an evidence item is named, its source and segment must be repeated exactly; if a segment is named, it must belong to the repeated source. <code>evidence_set_hash</code> is calculated from the canonical ordered membership; validators recompute both hash and anchor coherence. Every source-distribution edge has exactly one separate immutable similarity-signal record with the same endpoints, producer, and membership. A score formula may change only a new result/configuration, never membership or historical claim state.</p>
+<p>Projection copies every membership row from its source edge and records <code>observation_edge_derivations</code>. It must preserve the hash and report <code>independent_evidence_delta=0</code>.</p>
+</section>
+<section id="lineage-and-isf" class="level2">
+<h2 class="anchored" data-anchor-id="lineage-and-isf">Lineage and ISF</h2>
+<p>Evidence can join multiple versioned lineage groups. A named rule declares relations to collapse. The local algorithm:</p>
+<ol type="1">
+<li>selects exact evidence items;</li>
+<li>builds connected components only for declared collapse relations;</li>
+<li>counts known components as independent source families;</li>
+<li>emits every assessment membership and class;</li>
+<li>lists evidence lacking lineage as <code>unknown</code>; and</li>
+<li>excludes unknown from ISF.</li>
+</ol>
+<p><code>claim_evidence_independence_links</code> can be appended only after the assessment exists and only when assessment, claim, and evidence item match. Every assessment membership has exactly one class assignment; known classes have one representative, unknown classes are singletons, and stored summary counts must recompute. Profile gates count only available, accepted, supporting evidence in the exact role/class alternative and recompute distinct known class numbers from same-claim assessments using the profile’s rule. Informative <code>E-DOMAIN</code>, unrelated roles/classes, conflicts, context, and the stored assessment-wide summary cannot satisfy counts, ISF, review, or release. Claims additionally bind the exact recomputed seal of a profile with at least one positive requirement. Gates run before reviewed acceptance and again before release/publication.</p>
+</section>
+<section id="release-assurance-argument" class="level2">
+<h2 class="anchored" data-anchor-id="release-assurance-argument">Release Assurance Argument</h2>
+<p>A <code>satisfied</code> assurance argument requires accepted subclaims in all roles:</p>
+<ul>
+<li>evidence integrity;</li>
+<li>semantic integrity;</li>
+<li>representation integrity;</li>
+<li>retrieval utility; and</li>
+<li>change control.</li>
+</ul>
+<p>Limitations remain explicit. A missing or failed subclaim yields <code>not_satisfied</code> or <code>inconclusive</code>, never a hidden Boolean. The assurance argument supplements current verification and intended-use validation; it does not replace them.</p>
+</section>
+<section id="release-evidence-freeze" class="level2">
+<h2 class="anchored" data-anchor-id="release-evidence-freeze">Release Evidence Freeze</h2>
+<p>The release-content artifact is closed before V&amp;V and never gains post hoc evidence. <code>finalize-release</code> instead creates a canonical derivation artifact whose immutable approval-package hash covers the content-manifest hash plus exact release-relative snapshots of definitions, labels/forms/facets, assertions/predicates, mappings, sealed profiles/constraints/rules, approved uses, sealed query/relevance records, current verification/validation/retrieval, and the assurance argument. Package versions form a linear explicit supersession chain for the unchanged release content; only the current head is eligible for a new approval or publication. Validators recompute every snapshot and both artifact hashes.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cidigital-inatel\.github\.io\/sd392-t25s2-group6\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
